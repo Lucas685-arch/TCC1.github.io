@@ -1,0 +1,522 @@
+/* ===========================
+   CSS.css — Reconhecimento de Íris
+   TCC 2025
+   =========================== */
+
+/* Reset e base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0a0a0f;
+  color: #e0e8f0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+/* ===========================
+   Layout de páginas
+   =========================== */
+
+#app {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  padding-bottom: 2rem;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fundo das seções */
+.section-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===========================
+   Hero (Página 0)
+   =========================== */
+
+.hero {
+  text-align: center;
+  position: relative;
+}
+
+.hero-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, #0d1a2e 0%, #0a0a0f 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Íris animada */
+.iris-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 2rem;
+  z-index: 2;
+}
+
+.iris-svg {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  z-index: 2;
+  animation: pulse-iris 4s ease-in-out infinite;
+}
+
+@keyframes pulse-iris {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(79, 195, 247, 0.4)); }
+  50%       { filter: drop-shadow(0 0 28px rgba(79, 195, 247, 0.8)); }
+}
+
+/* Anéis pulsantes */
+.pulse-ring,
+.pulse-ring2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(79, 195, 247, 0.3);
+  animation: ring-expand 3s ease-out infinite;
+}
+
+.pulse-ring  { width: 220px; height: 220px; }
+.pulse-ring2 { width: 220px; height: 220px; animation-delay: 1.5s; }
+
+@keyframes ring-expand {
+  0%   { width: 200px; height: 200px; opacity: 0.6; }
+  100% { width: 300px; height: 300px; opacity: 0; }
+}
+
+/* Linha de varredura */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(79, 195, 247, 0.8), transparent);
+  animation: scan 2.5s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes scan {
+  0%   { top: 10px;  opacity: 1; }
+  50%  { top: 190px; opacity: 0.8; }
+  100% { top: 10px;  opacity: 1; }
+}
+
+/* Badge de status */
+.status-badge {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(13, 26, 46, 0.9);
+  border: 1px solid rgba(79, 195, 247, 0.4);
+  color: #4fc3f7;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  z-index: 4;
+  white-space: nowrap;
+}
+
+/* Títulos hero */
+.hero-title {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-accent {
+  color: #4fc3f7;
+}
+
+.hero-sub {
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  color: rgba(160, 200, 230, 0.75);
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  background: rgba(79, 195, 247, 0.1);
+  border: 1px solid rgba(79, 195, 247, 0.25);
+  color: #4fc3f7;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin: 4px 3px;
+}
+
+/* ===========================
+   Seções internas
+   =========================== */
+
+.section {
+  text-align: left;
+}
+
+.section-content {
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem 1.5rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #4fc3f7;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  letter-spacing: -0.3px;
+}
+
+.section-text {
+  font-size: 0.95rem;
+  color: rgba(160, 200, 230, 0.8);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+/* ===========================
+   Grid de estatísticas
+   =========================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 1.5rem 0;
+}
+
+.stat {
+  background: rgba(13, 26, 46, 0.7);
+  border: 1px solid rgba(79, 195, 247, 0.15);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.stat-val {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #4fc3f7;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: rgba(160, 200, 230, 0.6);
+  line-height: 1.4;
+}
+
+/* ===========================
+   Steps (Como funciona)
+   =========================== */
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.step-num {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(79, 195, 247, 0.12);
+  border: 1.5px solid rgba(79, 195, 247, 0.4);
+  color: #4fc3f7;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-info {}
+
+.step-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: #e0e8f0;
+}
+
+.step-desc {
+  font-size: 0.85rem;
+  color: rgba(160, 200, 230, 0.65);
+  line-height: 1.5;
+}
+
+.step-connector {
+  width: 1px;
+  height: 18px;
+  background: rgba(79, 195, 247, 0.2);
+  margin: 6px 0 6px 16px;
+}
+
+/* ===========================
+   Cards (Tecnologias)
+   =========================== */
+
+.card {
+  background: rgba(13, 26, 46, 0.65);
+  border: 1px solid rgba(79, 195, 247, 0.15);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.card-icon {
+  font-size: 1.4rem;
+  color: #4fc3f7;
+  min-width: 28px;
+  margin-top: 2px;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: #e0e8f0;
+}
+
+.card-text {
+  font-size: 0.83rem;
+  color: rgba(160, 200, 230, 0.65);
+  line-height: 1.5;
+}
+
+/* Divisor */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(79, 195, 247, 0.12);
+  margin: 1.5rem 0 1rem;
+}
+
+/* Comparação de biometrias */
+.compare-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(79, 195, 247, 0.07);
+}
+
+.compare-row:last-child {
+  border-bottom: none;
+}
+
+.compare-icon {
+  font-size: 1.1rem;
+  color: rgba(79, 195, 247, 0.6);
+  min-width: 24px;
+}
+
+.compare-label {
+  flex: 1;
+  font-size: 0.9rem;
+  color: rgba(160, 200, 230, 0.8);
+}
+
+.compare-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(160, 200, 230, 0.6);
+}
+
+/* ===========================
+   CTA (Equipe)
+   =========================== */
+
+.cta-box {
+  background: rgba(13, 26, 46, 0.7);
+  border: 1px solid rgba(79, 195, 247, 0.2);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.cta-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #e0e8f0;
+}
+
+.cta-text {
+  font-size: 0.88rem;
+  color: rgba(160, 200, 230, 0.65);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.cta-names {
+  margin-top: 1.25rem;
+  font-size: 12px;
+  color: rgba(160, 200, 230, 0.4);
+  font-style: italic;
+}
+
+/* ===========================
+   Botão de navegação
+   =========================== */
+
+.next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(79, 195, 247, 0.12);
+  border: 1.5px solid rgba(79, 195, 247, 0.35);
+  color: #4fc3f7;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-top: 2rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  position: relative;
+  z-index: 2;
+}
+
+.next-btn:hover {
+  background: rgba(79, 195, 247, 0.22);
+  border-color: rgba(79, 195, 247, 0.6);
+  transform: translateY(-1px);
+}
+
+.next-btn:active {
+  transform: translateY(0);
+}
+
+/* ===========================
+   Pontos de navegação
+   =========================== */
+
+.nav-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 1.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(79, 195, 247, 0.25);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.dot.active {
+  background: #4fc3f7;
+  transform: scale(1.3);
+}
+
+.dot:hover {
+  background: rgba(79, 195, 247, 0.6);
+}
+
+/* ===========================
+   Animação de rotação (logo CTA)
+   =========================== */
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ===========================
+   Responsivo
+   =========================== */
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .section-content {
+    padding: 1.5rem 1.2rem 0;
+  }
+
+  .iris-wrap {
+    width: 180px;
+    height: 180px;
+  }
+
+  .iris-svg {
+    width: 160px;
+    height: 160px;
+  }
+}   
